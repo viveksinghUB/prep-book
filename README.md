@@ -2,7 +2,19 @@
 
 A single-page notebook for coding-interview prep: patterns, problems, notes, hints, code, "try again" flags, a daily solve graph, spaced-repetition flashcards, and Claude to discuss problems and suggest similar ones.
 
-**Use it:** https://viveksinghub.github.io/prep-book/
+**Mac app:** download `PrepNotebook.dmg` from the [latest release](https://github.com/viveksinghUB/prep-book/releases/latest), open it, and drag **Prep Notebook** into Applications.
+
+**Or in a browser:** https://viveksinghub.github.io/prep-book/
+
+Both come with the NeetCode 150 roadmap and a dynamic-programming starter list already loaded.
+
+### First launch of the Mac app
+
+The app isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Open it once, then go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Prep Notebook". Or run this once in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/Prep Notebook.app"
+```
 
 ## Features
 
@@ -15,7 +27,7 @@ A single-page notebook for coding-interview prep: patterns, problems, notes, hin
 
 ## Your data
 
-Everything is saved in your browser (`localStorage`); nothing is sent anywhere except Claude requests. Use **Settings → Download backup** regularly, and **Import a backup** to move to another browser or computer.
+Everything is saved on your device (browser storage, or the Mac app's own storage); nothing is sent anywhere except Claude requests. Use **Settings → Download backup** regularly, and **Import a backup** to move to another browser or computer.
 
 ## Claude features
 
@@ -32,5 +44,8 @@ python3 -m http.server 8000
 then open http://localhost:8000.
 
 ## Development
+
+`mac/` holds the Mac app: a small Swift program that shows the page in a native window (`main.swift`), the icon drawing (`make-icon.swift`), and `build-app.sh`, which builds `mac/dist/Prep Notebook.app` (Apple Silicon + Intel) and `mac/dist/PrepNotebook.dmg` using only Apple's Command Line Tools.
+
 
 `app.html` is the source. It is also published as a claude.ai artifact, where storage and Claude come from the artifact runtime instead. After editing it, run `./build.sh` to regenerate `index.html`.
