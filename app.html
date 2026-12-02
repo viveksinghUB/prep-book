@@ -257,6 +257,9 @@ input.ptitle{font-family:var(--f-display);font-weight:700;font-size:22px;border:
 .kid:hover{border-color:var(--faint)}
 .kid span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .parentlink{border:0;background:var(--sunk);border-radius:7px;padding:5px 10px;font-size:13px;text-align:left}
+.deckbox{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.deckbox input{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+.deckbox b{font-weight:500;color:var(--ink)}
 .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}
 
 /* review */
@@ -384,7 +387,7 @@ const allProblems = () => Object.entries(S.problems).map(([id,p]) => ({id,...p})
 const inTopic = (p, tid) => p.topicId === tid || (Array.isArray(p.alsoIn) && p.alsoIn.includes(tid));
 const problemsOf = tid => allProblems().filter(p => inTopic(p, tid));
 const kidsOf = pid => allProblems().filter(p => p.parentId === pid).sort((a,b) => (a.tier||9)-(b.tier||9) || byOrder(a,b));
-const isDue = p => p.status !== "todo" && (p.srs?.due ?? 0) <= Date.now();
+const isDue = p => !p.noCards && p.status !== "todo" && (p.srs?.due ?? 0) <= Date.now();
 function matches(p){
   const f = S.filter;
   if (f === "tough" && !p.tough) return false;
@@ -869,7 +872,12 @@ function refreshDrawerParts(){
       if (chat?.id === id){ chat.ctl?.abort(); chat = null; } if (db) chain("chats/"+id, () => db.collection("chats").doc(id).delete()); S.openId = pid && S.problems[pid] ? pid : null; drawerBuiltFor = null; render(); }
     else { del.dataset.armed = "1"; del.textContent = "Click again to delete"; setTimeout(() => { if (del.isConnected){ delete del.dataset.armed; del.textContent = "Delete problem"; } }, 3500); } };
   const srs = p.srs;
-  foot.replaceChildren(h("span",{text: p.status === "todo" ? "Flashcards start once you mark it solved." : srs?.reps ? `Reviewed ${srs.reps}× · next review in ${relDays(srs.due)}` : "In the flashcard deck · not reviewed yet"}), del);
+  // Opt a problem out of flashcards without touching its status or schedule.
+  const inDeck = !p.noCards;
+  const box = h("input",{type:"checkbox",id:"inDeck",checked:inDeck});
+  box.onchange = () => { patch("problems", id, {noCards: !box.checked}, 0); render(); };
+  const note = !inDeck ? "Left out of flashcards" : p.status === "todo" ? "starts once you mark it solved" : srs?.reps ? `reviewed ${srs.reps}× · next in ${relDays(srs.due)}` : "not reviewed yet";
+  foot.replaceChildren(h("label",{class:"deckbox",for:"inDeck"}, box, h("span",null, h("b",{text:"In flashcard deck"}), h("small",{text:" · " + note}))), del);
 }
 
 /* ---------- Claude ---------- */
@@ -1097,7 +1105,7 @@ async function sendChat(){
 /* ---------- review ---------- */
 const DECKS = [["due","Due now"],["retry","Try again"],["tough","Tough"],["topic","Current pattern"],["concepts","Pattern concepts"],["all","Everything solved"]];
 function deckItems(kind){
-  const ps = allProblems().filter(p => p.title);
+  const ps = allProblems().filter(p => p.title && !p.noCards);
   const shuffle = a => { for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
   if (kind === "concepts") return Object.entries(S.topics).filter(([,t]) => (t.notes||"").trim()).map(([id]) => ({col:"topics",id}));
   let list;
