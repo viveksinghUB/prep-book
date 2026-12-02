@@ -1,0 +1,1216 @@
+<title>Prep Notebook</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233446d4'/%3E%3Cg fill='%23fff'%3E%3Crect x='5' y='5' width='6' height='6' rx='1.5' opacity='.28'/%3E%3Crect x='13' y='5' width='6' height='6' rx='1.5' opacity='.28'/%3E%3Crect x='5' y='13' width='6' height='6' rx='1.5' opacity='.28'/%3E%3Crect x='21' y='21' width='6' height='6' rx='1.5' opacity='.28'/%3E%3Crect x='5' y='21' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='21' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5'/%3E%3Crect x='21' y='13' width='6' height='6' rx='1.5'/%3E%3C/g%3E%3Ccircle cx='24' cy='8' r='3.6' fill='%233cc2b0'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: notebook — pattern index on the left, problem ledger in the middle, a detail sheet that slides over from the right. */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --sunk:#eceef3; --ink:#18202c; --muted:#5d6878; --faint:#8a94a3; --line:#dde1e8;
+  --accent:#3446d4; --accent-ink:#ffffff; --accent-soft:#e6e9fb;
+  --todo:#8a94a3; --retry:#b7701a; --retry-soft:#fbefdc; --solved:#0f8a7e; --solved-soft:#dcf2ef; --mastered:#3446d4; --mastered-soft:#e6e9fb;
+  --tough:#c2410c; --easy:#2f8f46; --medium:#b7701a; --hard:#c23a3a;
+  --shadow:0 18px 50px -20px rgba(20,28,50,.35);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f131a; --surface:#161c26; --sunk:#1c2430; --ink:#e5e9f0; --muted:#9aa5b6; --faint:#6f7a8c; --line:#263041;
+  --accent:#7d8cff; --accent-ink:#0f131a; --accent-soft:#232a4d;
+  --todo:#6f7a8c; --retry:#e3a14b; --retry-soft:#3a2a14; --solved:#3cc2b0; --solved-soft:#123430; --mastered:#7d8cff; --mastered-soft:#232a4d;
+  --tough:#f07a45; --easy:#5cc27a; --medium:#e3a14b; --hard:#ef6b6b; --shadow:0 18px 50px -20px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f131a; --surface:#161c26; --sunk:#1c2430; --ink:#e5e9f0; --muted:#9aa5b6; --faint:#6f7a8c; --line:#263041;
+  --accent:#7d8cff; --accent-ink:#0f131a; --accent-soft:#232a4d;
+  --todo:#6f7a8c; --retry:#e3a14b; --retry-soft:#3a2a14; --solved:#3cc2b0; --solved-soft:#123430; --mastered:#7d8cff; --mastered-soft:#232a4d;
+  --tough:#f07a45; --easy:#5cc27a; --medium:#e3a14b; --hard:#ef6b6b; --shadow:0 18px 50px -20px rgba(0,0,0,.7); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+.shell{max-width:1320px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:18px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:24px;letter-spacing:-.02em;margin:0;display:flex;align-items:baseline;gap:10px}
+.brand{align-items:center}
+.logo{width:34px;height:34px;flex:none;border-radius:9px;box-shadow:0 4px 14px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
+.logo .lc{animation:climb .5s cubic-bezier(.2,.7,.2,1) both}
+.logo .lc:nth-of-type(6){animation-delay:.08s}.logo .lc:nth-of-type(7){animation-delay:.16s}.logo .lc:nth-of-type(8){animation-delay:.24s}.logo circle.lc{animation-delay:.36s}
+@keyframes climb{from{opacity:.28}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.logo .lc{animation:none}}
+.brand small{font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--faint);letter-spacing:.04em}
+.tabs{display:flex;background:var(--sunk);border-radius:10px;padding:3px;gap:2px;margin-left:auto}
+.tabs button{border:0;background:transparent;padding:7px 14px;border-radius:8px;font-weight:500;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.count{font-family:var(--f-mono);font-size:11px;background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:0 6px;line-height:17px}
+.count[data-zero]{background:var(--line);color:var(--muted)}
+
+.banner{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;margin-bottom:14px;color:var(--muted)}
+.banner[data-tone="warn"]{border-color:var(--retry);color:var(--ink)}
+
+/* progress strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.strip>div{background:var(--surface);padding:12px 14px;min-width:0;box-shadow:0 0 0 .5px var(--line)}
+.strip .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.strip .v{font-family:var(--f-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.strip .bar{grid-column:1/-1;padding:10px 14px}
+.seg{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--sunk)}
+.seg i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:var(--c)}
+
+/* daily solve graph */
+.heat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px;display:grid;gap:10px;min-width:0}
+.heathead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.heathead h2{font-family:var(--f-display);font-size:16px;font-weight:700;margin:0}
+.heatstats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted)}
+.heatstats b{color:var(--ink);font-size:13px}
+.heatscroll{overflow-x:auto;padding:3px 2px 4px}
+.heatgrid{display:grid;grid-template-columns:28px auto;column-gap:6px;row-gap:4px;width:max-content}
+.months{grid-column:2;display:grid;grid-auto-columns:11px;grid-template-rows:14px;gap:3px;font-size:10.5px;color:var(--muted)}
+.months span{grid-row:1;white-space:nowrap;width:0;overflow:visible}
+.wd{display:grid;grid-template-rows:repeat(7,11px);gap:3px;font-size:10px;line-height:11px;color:var(--faint)}
+.cells{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px}
+.cells button,.heatlegend i{width:11px;height:11px;border-radius:2.5px;border:0;padding:0;display:block;background:var(--sunk)}
+.cells button{cursor:pointer}
+[data-l="1"]{background:color-mix(in srgb,var(--solved) 35%,var(--sunk))!important}
+[data-l="2"]{background:color-mix(in srgb,var(--solved) 60%,var(--sunk))!important}
+[data-l="3"]{background:color-mix(in srgb,var(--solved) 82%,var(--sunk))!important}
+[data-l="4"]{background:var(--solved)!important}
+.cells button.today{box-shadow:0 0 0 1px var(--faint)}
+.cells button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.heatfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.heatlegend{display:flex;align-items:center;gap:3px;font-size:11px}
+.daydetail{min-width:0}
+.daydetail b{color:var(--ink);font-weight:600}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+/* sidebar */
+aside.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:14px}
+@media (max-width:860px){aside.side{position:static}}
+.side .navbtn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:6px 10px;border-radius:8px;color:var(--ink)}
+.side .navbtn:hover{background:var(--sunk)}
+.side .navbtn[aria-current="true"]{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent),0 1px 2px rgba(0,0,0,.06);font-weight:600}
+.side .navbtn .n{font-family:var(--f-mono);font-size:11px;color:var(--faint)}
+.area h3{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 4px 10px;display:flex;justify-content:space-between;align-items:center}
+.area h3 button{font-weight:600}
+.area .navbtn.areabtn{font-family:var(--f-display);font-weight:700;font-size:15px}
+.area .list{display:flex;flex-direction:column;gap:1px}
+.inline-add{display:flex;gap:6px;padding:4px 10px}
+.inline-add input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:5px 8px;font-size:13px}
+.ghost{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:5px 10px;font-size:13px;text-align:left}
+.ghost:hover{color:var(--ink);border-color:var(--faint)}
+.minibar{height:3px;border-radius:2px;background:var(--sunk);margin:2px 10px 0;overflow:hidden}
+.minibar i{display:block;height:100%;background:var(--solved)}
+
+/* main */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.search{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:4px 11px;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--faint)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.danger{color:var(--hard)}
+
+.section{margin-bottom:22px}
+.sechead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin:0 0 8px}
+.sechead h2{font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.sechead .meta{font-size:12px;color:var(--muted)}
+.sechead .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);width:100%}
+.concept{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;gap:8px}
+.concept label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.concept textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:44px;padding:0;line-height:1.55}
+.concept input.title{border:0;background:transparent;font-family:var(--f-display);font-weight:700;font-size:22px;padding:0;width:100%}
+.links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.linkpill{display:inline-flex;align-items:center;gap:6px;background:var(--sunk);border-radius:6px;padding:2px 4px 2px 8px;font-size:12.5px;max-width:100%}
+.linkpill a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.linkpill button{border:0;background:transparent;color:var(--faint);padding:0 4px}
+
+.ledger{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:92px 52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row:hover{background:var(--sunk)}
+.row.child{padding-left:30px;background:color-mix(in srgb,var(--sunk) 45%,var(--surface))}
+.row.child:hover{background:var(--sunk)}
+.row .num{font-family:var(--f-mono);font-size:12px;color:var(--faint)}
+.row .t{min-width:0}
+.row .t b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t small{display:block;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tags{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:560px){.row{grid-template-columns:84px minmax(0,1fr)}.row .num{display:none}.row .tags{grid-column:2;justify-content:flex-start}}
+.status{border:0;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:600;width:100%;text-align:left;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.st-todo{background:var(--sunk);color:var(--muted)}
+.st-retry{background:var(--retry-soft);color:var(--retry)}
+.st-solved{background:var(--solved-soft);color:var(--solved)}
+.st-mastered{background:var(--mastered-soft);color:var(--mastered)}
+.diff{font-size:12px;font-weight:600}
+.d-Easy{color:var(--easy)}.d-Medium{color:var(--medium)}.d-Hard{color:var(--hard)}
+.tag{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:1px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.tough{border-color:var(--tough);color:var(--tough)}
+.tag.tier{font-family:var(--f-mono);letter-spacing:0}
+.ext{color:var(--faint);text-decoration:none;font-size:13px;padding:2px 4px;border-radius:4px}
+.ext:hover{color:var(--accent);background:var(--accent-soft)}
+.kids-toggle{border:0;background:transparent;color:var(--accent);font-size:12.5px;padding:0;font-weight:500}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-family:var(--f-display);font-size:16px;margin-bottom:4px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,14,22,.35);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--surface);z-index:21;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer .dhead{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.drawer .dhead select{border:1px solid var(--line);background:var(--sunk);border-radius:7px;padding:4px 8px;font-size:13px;max-width:60%}
+.drawer .close{margin-left:auto;border:0;background:var(--sunk);width:32px;height:32px;border-radius:8px;font-size:18px;line-height:1}
+.drawer .dbody{overflow-y:auto;padding:16px 18px 40px;display:grid;gap:16px}
+.field{display:grid;gap:5px}
+.field>label,.flabel{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.field input,.field textarea,.field select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+.field textarea{resize:vertical;min-height:70px;line-height:1.55}
+textarea.code{font-family:var(--f-mono);font-size:12.5px;min-height:160px;white-space:pre;tab-size:4;line-height:1.5}
+input.ptitle{font-family:var(--f-display);font-weight:700;font-size:22px;border:0!important;background:transparent!important;padding:0!important;letter-spacing:-.01em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.segctl{display:flex;flex-wrap:wrap;gap:4px}
+.segctl button{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:4px 10px;font-size:13px;color:var(--muted)}
+.segctl button[aria-pressed="true"]{border-color:currentColor;font-weight:600}
+.segctl .st-todo[aria-pressed="true"],.segctl .st-retry[aria-pressed="true"],.segctl .st-solved[aria-pressed="true"],.segctl .st-mastered[aria-pressed="true"]{border-color:currentColor}
+.toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:4px 10px;font-size:13px;color:var(--muted)}
+.toggle[aria-pressed="true"]{border-color:var(--tough);color:var(--tough);font-weight:600}
+.urlrow{display:flex;gap:6px}
+.urlrow input{flex:1}
+.claude{border:1px solid var(--accent-soft);background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface));border-radius:12px;padding:12px 14px;display:grid;gap:10px}
+.claude h4{margin:0;font-family:var(--f-display);font-size:15px;font-weight:700}
+.claude p.sub{margin:0;color:var(--muted);font-size:13px}
+.claude .acts{display:flex;flex-wrap:wrap;gap:8px}
+.claude .focus{flex:1 1 200px;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 10px}
+.out{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13.5px}
+.sugg{display:grid;gap:4px}
+.sugg h5{margin:8px 0 2px;font-size:12px;color:var(--muted);font-weight:600}
+.sugg label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.sugg label[data-dupe]{opacity:.55}
+.sugg label b{font-weight:500}
+.sugg label small{display:block;color:var(--muted)}
+.chat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px;background:var(--bg)}
+.chathead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chathead h4{margin:0;font-family:var(--f-display);font-size:15px;font-weight:700}
+.chathead .btn{padding:4px 10px;font-size:12.5px}
+.chatlist{display:flex;flex-direction:column;gap:8px;max-height:440px;overflow-y:auto;padding-right:2px}
+.chatlist:empty{display:none}
+.msg{max-width:92%;padding:8px 11px;border-radius:12px;white-space:pre-wrap;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.msg.user{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
+.msg.assistant{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.pending{color:var(--muted)}
+.msg pre{font-family:var(--f-mono);font-size:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:pre;margin:6px 0}
+.msg .macts{display:flex;gap:10px;margin-top:6px}
+.msg .macts button{border:0;background:transparent;color:var(--muted);font-size:12px;padding:0}
+.msg .macts button:hover{color:var(--accent)}
+.chaterr{font-size:13px;color:var(--hard)}
+.starters{display:flex;flex-wrap:wrap;gap:6px}
+.chatinput{display:flex;gap:8px;align-items:flex-end}
+.chatinput textarea{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 10px;resize:vertical;min-height:42px;max-height:220px;line-height:1.5}
+.chatnote{font-size:12px;color:var(--faint)}
+.kids{display:grid;gap:6px}
+.kid{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.kid:hover{border-color:var(--faint)}
+.kid span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parentlink{border:0;background:var(--sunk);border-radius:7px;padding:5px 10px;font-size:13px;text-align:left}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}
+
+/* review */
+.review{max-width:760px;margin:0 auto;display:grid;gap:16px}
+.decks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.card{perspective:1400px;min-height:340px}
+.card .inner{position:relative;min-height:340px;transition:transform .45s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card[data-flipped] .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px;display:flex;flex-direction:column;gap:12px;overflow:auto;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(20,28,50,.35)}
+.face.back{transform:rotateY(180deg)}
+.face .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.face h2{font-family:var(--f-display);font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.face .prompt{color:var(--muted);margin-top:auto;border-top:1px dashed var(--line);padding-top:12px}
+.face .blk{display:grid;gap:3px}
+.face .blk b{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.face .blk div{white-space:pre-wrap}
+.face pre{font-family:var(--f-mono);font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;margin:0;max-height:260px}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rate button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 6px;display:grid;gap:2px;font-weight:600}
+.rate button small{font-family:var(--f-mono);font-weight:400;color:var(--muted);font-size:11px}
+.rate .r1{color:var(--hard)}.rate .r2{color:var(--retry)}.rate .r3{color:var(--solved)}.rate .r4{color:var(--mastered)}
+.revmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;flex-wrap:wrap;gap:8px}
+.progress{height:4px;background:var(--sunk);border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;z-index:40;font-size:13px;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:reduce){.card .inner{transition:none}}
+</style>
+
+<div class="shell">
+  <header class="top">
+    <h1 class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="var(--accent)"/>
+        <g fill="var(--accent-ink)">
+          <rect x="5" y="5" width="6" height="6" rx="1.5" opacity=".28"/><rect x="13" y="5" width="6" height="6" rx="1.5" opacity=".28"/>
+          <rect x="5" y="13" width="6" height="6" rx="1.5" opacity=".28"/><rect x="21" y="21" width="6" height="6" rx="1.5" opacity=".28"/>
+          <rect class="lc" x="5" y="21" width="6" height="6" rx="1.5"/><rect class="lc" x="13" y="21" width="6" height="6" rx="1.5"/>
+          <rect class="lc" x="13" y="13" width="6" height="6" rx="1.5"/><rect class="lc" x="21" y="13" width="6" height="6" rx="1.5"/>
+        </g>
+        <circle class="lc" cx="24" cy="8" r="3.6" fill="var(--solved)"/>
+      </svg>
+      <span>Prep Notebook</span> <small id="syncState">loading…</small></h1>
+    <div class="tabs" role="tablist">
+      <button id="tabProblems" role="tab" aria-selected="true">Problems</button>
+      <button id="tabReview" role="tab" aria-selected="false">Flashcards <span class="count" id="dueCount">0</span></button>
+    </div>
+    <button class="btn" id="settingsBtn" hidden>Settings</button>
+  </header>
+  <div id="banner"></div>
+  <div id="problemsView">
+    <div class="strip" id="strip"></div>
+    <section class="heat" id="heat" aria-label="Problems solved per day"></section>
+    <div class="layout">
+      <aside class="side" id="side"></aside>
+      <main id="main"></main>
+    </div>
+  </div>
+  <div id="reviewView" hidden></div>
+</div>
+<div id="drawerRoot"></div>
+<div id="settingsRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+(() => {
+const STATUSES = [["todo","To do"],["solved","Solved"],["retry","Try again"],["mastered","Mastered"]];
+const STATUS_LABEL = Object.fromEntries(STATUSES);
+const TIERS = {1:"1 · Same skeleton",2:"2 · More states / penalties",3:"3 · Hard (L5/L6 bar)"};
+const DIFFS = ["Easy","Medium","Hard"];
+const DAY = 864e5;
+
+const S = { areas:{}, topics:{}, problems:{}, loaded:{areas:false,topics:false,problems:false},
+  view:{type:"all"}, filter:"all", q:"", openId:null, expanded:new Set(), tab:"problems",
+  addingArea:false, addingTopic:null, review:null, sugg:null, nudge:null };
+let db = null, sample = null;
+
+/* ---------- helpers ---------- */
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)){
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "text") el.textContent = v;
+    else if (k === "value") el.value = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+const safeUrl = u => (typeof u === "string" && /^https:\/\//i.test(u.trim())) ? u.trim() : null;
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const byOrder = (a,b) => (a.order ?? 1e9) - (b.order ?? 1e9) || (a.createdAt ?? 0) - (b.createdAt ?? 0) || String(a.title||a.name).localeCompare(String(b.title||b.name));
+const slugTitle = url => { const m = /leetcode\.com\/problems\/([a-z0-9-]+)/i.exec(url||""); return m ? m[1].split("-").map(w => w[0].toUpperCase()+w.slice(1)).join(" ") : ""; };
+function toast(msg){ const r = document.getElementById("toastRoot"); r.replaceChildren(h("div",{class:"toast",role:"status",text:msg})); clearTimeout(toast.t); toast.t = setTimeout(()=>r.replaceChildren(),2600); }
+function relDays(ms){ if (!ms) return "now"; const d = (ms-Date.now())/DAY; if (d <= 0) return "now"; if (d < 1) return Math.max(1,Math.round(d*24))+"h"; return Math.round(d)+"d"; }
+
+/* ---------- writes: one at a time per doc, coalesced ---------- */
+const pend = {}, timers = {}, chains = {};
+function chain(k, fn){ chains[k] = (chains[k] || Promise.resolve()).then(fn).catch(e => { console.warn(e); toast(e?.code === "quota_exceeded" ? "Storage is full. Delete a few problems." : "Couldn't save that change. Check your connection."); }); return chains[k]; }
+function patch(col, id, p, delay = 600){
+  const k = col + "/" + id;
+  pend[k] = { ...(pend[k]||{}), ...p };
+  if (S[col][id]) S[col][id] = { ...S[col][id], ...p };
+  clearTimeout(timers[k]);
+  timers[k] = setTimeout(() => flush(k), delay);
+}
+function flush(k){
+  clearTimeout(timers[k]);
+  const p = pend[k]; if (!p || !db) return; delete pend[k];
+  const [col, id] = k.split("/");
+  chain(k, () => db.collection(col).doc(id).update(p));
+}
+function create(col, id, data){ S[col][id] = data; render(); if (db) chain(col+"/"+id, () => db.collection(col).doc(id).set(data)); }
+function remove(col, id){ delete S[col][id]; const k = col+"/"+id; delete pend[k]; clearTimeout(timers[k]); render(); if (db) chain(k, () => db.collection(col).doc(id).delete()); }
+addEventListener("pagehide", () => Object.keys(pend).forEach(flush));
+
+/* ---------- derived ---------- */
+const areas = () => Object.entries(S.areas).map(([id,a]) => ({id,...a})).sort(byOrder);
+const topicsOf = aid => Object.entries(S.topics).filter(([,t]) => t.areaId === aid).map(([id,t]) => ({id,...t})).sort(byOrder);
+const allProblems = () => Object.entries(S.problems).map(([id,p]) => ({id,...p}));
+const problemsOf = tid => allProblems().filter(p => p.topicId === tid);
+const kidsOf = pid => allProblems().filter(p => p.parentId === pid).sort((a,b) => (a.tier||9)-(b.tier||9) || byOrder(a,b));
+const isDue = p => p.status !== "todo" && (p.srs?.due ?? 0) <= Date.now();
+function matches(p){
+  const f = S.filter;
+  if (f === "tough" && !p.tough) return false;
+  if (f !== "all" && f !== "tough" && p.status !== f) return false;
+  if (S.q){ const q = S.q.toLowerCase(); const hay = [p.title,p.num,p.hint,p.insight,p.notes].join(" ").toLowerCase(); if (!hay.includes(q)) return false; }
+  return true;
+}
+
+/* ---------- render ---------- */
+function render(){
+  document.getElementById("problemsView").hidden = S.tab !== "problems";
+  document.getElementById("reviewView").hidden = S.tab !== "review";
+  document.getElementById("tabProblems").setAttribute("aria-selected", S.tab === "problems");
+  document.getElementById("tabReview").setAttribute("aria-selected", S.tab === "review");
+  const due = allProblems().filter(isDue).length;
+  const dc = document.getElementById("dueCount"); dc.textContent = due; due ? dc.removeAttribute("data-zero") : dc.setAttribute("data-zero","");
+  if (S.tab === "problems"){ renderStrip(); renderHeat(); renderSide(); renderMain(); }
+  else renderReview();
+  renderDrawer();
+}
+
+function renderStrip(){
+  const ps = allProblems(), n = ps.length || 1;
+  const c = s => ps.filter(p => p.status === s).length;
+  const vals = {todo:c("todo"),solved:c("solved"),retry:c("retry"),mastered:c("mastered")};
+  const due = ps.filter(isDue).length, tough = ps.filter(p => p.tough).length;
+  const cell = (k,v) => h("div",null,h("div",{class:"k",text:k}),h("div",{class:"v",text:v}));
+  document.getElementById("strip").replaceChildren(
+    cell("Problems", ps.length), cell("Solved", vals.solved + vals.mastered), cell("Try again", vals.retry), cell("Marked tough", tough), cell("Due for review", due),
+    h("div",{class:"bar"},
+      h("div",{class:"seg","aria-hidden":"true"}, ...["mastered","solved","retry","todo"].map(s => h("i",{style:`width:${vals[s]/n*100}%;background:var(--${s})`}))),
+      h("div",{class:"legend"}, ...["mastered","solved","retry","todo"].map(s => h("span",{style:`--c:var(--${s})`,text:`${STATUS_LABEL[s]} ${vals[s]}`}))))
+  );
+}
+
+/* ---------- daily solve graph ---------- */
+const dayKey = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let heatScrolled = false;
+function renderHeat(){
+  const root = document.getElementById("heat");
+  const byDay = {};
+  for (const p of allProblems()) for (const t of (Array.isArray(p.solves) ? p.solves : [])) if (typeof t === "number") (byDay[dayKey(t)] ||= []).push(p);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const start = new Date(today); start.setDate(start.getDate() - 364); start.setDate(start.getDate() - start.getDay());
+  const level = n => n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : 4;
+  const cells = h("div",{class:"cells",role:"grid"}), months = h("div",{class:"months","aria-hidden":"true"});
+  let col = 0, lastMonth = -1, yearTotal = 0, activeDays = 0;
+  for (const d = new Date(start); d <= today; d.setDate(d.getDate() + 1)){
+    if (d.getDay() === 0){ col++; if (d.getMonth() !== lastMonth){ if (col > 1 || d.getDate() <= 7) months.append(h("span",{style:`grid-column:${col}`,text:MONTHS[d.getMonth()]})); lastMonth = d.getMonth(); } }
+    const k = dayKey(d.getTime()), n = byDay[k]?.length || 0;
+    yearTotal += n; if (n) activeDays++;
+    const label = `${n || "No"} problem${n === 1 ? "" : "s"} solved on ${d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"})}`;
+    cells.append(h("button",{"data-l":level(n),class:k === dayKey(today.getTime()) ? "today" : null,title:label,"aria-label":label,"aria-pressed":S.heatDay === k ? "true" : "false",
+      onclick:() => { S.heatDay = S.heatDay === k ? null : k; renderHeat(); }}));
+  }
+  // streaks: current counts back from today (or yesterday, if nothing yet today)
+  let cur = 0; const c = new Date(today); if (!byDay[dayKey(c.getTime())]) c.setDate(c.getDate() - 1);
+  while (byDay[dayKey(c.getTime())]){ cur++; c.setDate(c.getDate() - 1); }
+  const keys = Object.keys(byDay).sort(); let best = 0, run = 0, prev = null;
+  for (const k of keys){ const t = new Date(k + "T00:00:00").getTime(); run = prev != null && Math.round((t - prev)/DAY) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = t; }
+  const wd = h("div",{class:"wd","aria-hidden":"true"}, ...["","Mon","","Wed","","Fri",""].map(t => h("span",{text:t})));
+  const legend = h("div",{class:"heatlegend","aria-hidden":"true"}, "Less", ...[0,1,2,3,4].map(l => h("i",{"data-l":l})), "More");
+  const stat = (v, l) => h("span",null,h("b",{class:"mono",text:v})," ",l);
+  let detail = null;
+  if (S.heatDay){
+    const ps = byDay[S.heatDay] || [];
+    const nice = new Date(S.heatDay + "T00:00:00").toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+    detail = h("div",{class:"daydetail"}, h("b",{text: ps.length ? `${nice}: ` : `${nice}: nothing solved.`}),
+      ...ps.flatMap((p,i) => [i ? ", " : "", h("a",{href:"#",onclick:e => { e.preventDefault(); openDrawer(p.id); },text:p.title || "Untitled"})]));
+  }
+  const scroll = h("div",{class:"heatscroll"}, h("div",{class:"heatgrid"}, months, wd, cells));
+  root.replaceChildren(
+    h("div",{class:"heathead"}, h("h2",{text:`${yearTotal} problem${yearTotal === 1 ? "" : "s"} solved in the last year`}),
+      h("div",{class:"heatstats"}, stat(cur, cur === 1 ? "day streak" : "day streak"), stat(best, "longest streak"), stat(activeDays, "active days"))),
+    scroll,
+    h("div",{class:"heatfoot"}, detail || h("span",{class:"hint",text: yearTotal ? "Click a day to see what you solved." : "Mark a problem Solved and today's square lights up."}), legend));
+  if (!heatScrolled){ requestAnimationFrame(() => { scroll.scrollLeft = scroll.scrollWidth; }); heatScrolled = true; }
+  else requestAnimationFrame(() => { scroll.scrollLeft = scroll.scrollWidth; });
+}
+
+function navBtn(label, n, current, onclick, cls){
+  return h("button",{class:"navbtn"+(cls?" "+cls:""),"aria-current":current?"true":"false",onclick}, h("span",{text:label}), h("span",{class:"n",text:n}));
+}
+function renderSide(){
+  const side = document.getElementById("side");
+  const v = S.view;
+  const kids = [navBtn("All problems", allProblems().length, v.type === "all", () => setView({type:"all"}))];
+  for (const a of areas()){
+    const ts = topicsOf(a.id);
+    const count = ts.reduce((s,t) => s + problemsOf(t.id).length, 0);
+    const list = h("div",{class:"list"});
+    for (const t of ts){
+      const ps = problemsOf(t.id), done = ps.filter(p => p.status === "solved" || p.status === "mastered").length;
+      list.append(navBtn(t.name, ps.length, v.type === "topic" && v.id === t.id, () => setView({type:"topic",id:t.id})));
+      if (ps.length) list.append(h("div",{class:"minibar","aria-hidden":"true"},h("i",{style:`width:${done/ps.length*100}%`})));
+    }
+    if (S.addingTopic === a.id){
+      const inp = h("input",{id:"newTopic-"+a.id,placeholder:"Pattern name, e.g. 6. Interval DP"});
+      const go = () => { const name = inp.value.trim(); S.addingTopic = null; if (name){ const id = uid("t"); create("topics", id, {name, areaId:a.id, order:(ts.at(-1)?.order ?? 0)+1, notes:"", links:[], createdAt:Date.now()}); setView({type:"topic",id}); } else render(); };
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); if (e.key === "Escape"){ S.addingTopic = null; render(); } });
+      list.append(h("div",{class:"inline-add"}, inp, h("button",{class:"btn",onclick:go,text:"Add"})));
+      queueMicrotask(() => inp.focus());
+    } else list.append(h("div",{class:"inline-add"},h("button",{class:"ghost",onclick:() => { S.addingTopic = a.id; render(); },text:"+ Pattern"})));
+    kids.push(h("div",{class:"area"}, navBtn(a.name, count, v.type === "area" && v.id === a.id, () => setView({type:"area",id:a.id}), "areabtn"), list));
+  }
+  if (S.addingArea){
+    const inp = h("input",{id:"newArea",placeholder:"Topic, e.g. Trees"});
+    const go = () => { const name = inp.value.trim(); S.addingArea = false; if (name){ const id = uid("a"); create("areas", id, {name, order:(areas().at(-1)?.order ?? 0)+1, links:[], createdAt:Date.now()}); setView({type:"area",id}); } else render(); };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); if (e.key === "Escape"){ S.addingArea = false; render(); } });
+    kids.push(h("div",{class:"inline-add"}, inp, h("button",{class:"btn",onclick:go,text:"Add"})));
+    queueMicrotask(() => inp.focus());
+  } else kids.push(h("button",{class:"ghost",onclick:() => { S.addingArea = true; render(); },text:"+ Topic (e.g. Graph, Trees)"}));
+  side.replaceChildren(...kids);
+}
+function setView(v){ S.view = v; render(); scrollTo({top:0}); }
+
+function linksEditor(col, id, links){
+  const wrap = h("div",{class:"links"});
+  for (const [i,l] of (links||[]).entries()){
+    const u = safeUrl(l.url);
+    wrap.append(h("span",{class:"linkpill"}, u ? h("a",{href:u,target:"_blank",rel:"noopener",text:l.label||u}) : h("span",{text:l.label||l.url}),
+      h("button",{title:"Remove link","aria-label":"Remove link",onclick:() => { const next = links.filter((_,j) => j !== i); patch(col,id,{links:next},0); render(); },text:"×"})));
+  }
+  const inp = h("input",{id:`lnk-${col}-${id}`,placeholder:"Paste a link (video, article)…",style:"border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:4px 8px;font-size:12.5px;min-width:0;flex:1 1 180px"});
+  inp.addEventListener("keydown", e => { if (e.key !== "Enter") return; const u = safeUrl(inp.value); if (!u){ toast("Links need to start with https://"); return; }
+    let label = u.replace(/^https:\/\/(www\.)?/,"").slice(0,48); if (/youtu/.test(u)) label = "Video · " + label;
+    patch(col,id,{links:[...(links||[]), {label, url:u}]},0); render(); });
+  wrap.append(inp);
+  return wrap;
+}
+
+function renderMain(){
+  const main = document.getElementById("main");
+  const v = S.view;
+  const toolbar = h("div",{class:"toolbar"});
+  const search = h("input",{class:"search",id:"search",type:"search",placeholder:"Search titles, notes, hints…",value:S.q});
+  search.addEventListener("input", () => { S.q = search.value; renderMain(); const s = document.getElementById("search"); s.focus(); s.setSelectionRange(s.value.length, s.value.length); });
+  const chips = h("div",{class:"chips"}, ...[["all","All"],["todo","To do"],["retry","Try again"],["solved","Solved"],["mastered","Mastered"],["tough","Tough"]].map(([k,l]) =>
+    h("button",{class:"chip","aria-pressed":S.filter === k ? "true":"false",onclick:() => { S.filter = k; renderMain(); },text:l})));
+  toolbar.append(search, chips);
+
+  let topics;
+  const head = [];
+  if (v.type === "topic" && S.topics[v.id]){
+    const t = {id:v.id, ...S.topics[v.id]};
+    topics = [t];
+    const title = h("input",{class:"title",id:"topicName",value:t.name,"aria-label":"Pattern name"});
+    title.addEventListener("input", () => patch("topics", t.id, {name:title.value}));
+    title.addEventListener("change", () => renderSide());
+    const notes = h("textarea",{id:"topicNotes",placeholder:"The skeleton of this pattern: what states you track, the recurrence, when to reach for it…",value:t.notes||""});
+    notes.addEventListener("input", () => patch("topics", t.id, {notes:notes.value}));
+    const area = S.areas[t.areaId];
+    const delBtn = h("button",{class:"btn danger",text:"Delete pattern"});
+    delBtn.onclick = () => { if (problemsOf(t.id).length){ toast("Move or delete this pattern's problems first."); return; }
+      if (delBtn.dataset.armed){ remove("topics", t.id); setView({type:"area",id:t.areaId}); } else { delBtn.dataset.armed = "1"; delBtn.textContent = "Click again to delete"; setTimeout(() => { if (delBtn.isConnected){ delete delBtn.dataset.armed; delBtn.textContent = "Delete pattern"; } }, 3500); } };
+    head.push(h("div",{class:"concept"},
+      h("div",{class:"sechead",style:"margin:0"},h("span",{class:"eyebrow",text:area?.name || ""})), title,
+      h("label",{for:"topicNotes",text:"Concept notes"}), notes,
+      h("label",{text:"Links"}), linksEditor("topics", t.id, t.links),
+      h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"}, h("button",{class:"btn primary",onclick:() => newProblem(t.id),text:"+ Add problem"}), delBtn)));
+  } else if (v.type === "area" && S.areas[v.id]){
+    const a = {id:v.id, ...S.areas[v.id]};
+    topics = topicsOf(a.id);
+    head.push(h("div",{class:"concept"},
+      h("div",{class:"sechead",style:"margin:0"},h("h2",{text:a.name}),h("span",{class:"meta",text:`${topics.length} patterns`})),
+      h("label",{text:"Links for the whole topic"}), linksEditor("areas", a.id, a.links)));
+  } else {
+    topics = areas().flatMap(a => topicsOf(a.id));
+  }
+
+  const body = [];
+  for (const t of topics){
+    const ps = problemsOf(t.id);
+    const filtering = S.filter !== "all" || S.q;
+    const ledger = h("div",{class:"ledger"});
+    if (filtering){
+      ps.filter(matches).sort(byOrder).forEach(p => ledger.append(row(p, false, true)));
+    } else {
+      const roots = ps.filter(p => !p.parentId || !S.problems[p.parentId]).sort(byOrder);
+      for (const p of roots){
+        const kids = kidsOf(p.id);
+        ledger.append(row(p, false, false, kids));
+        if (kids.length && S.expanded.has(p.id)) kids.forEach(k => ledger.append(row(k, true)));
+      }
+    }
+    if (!ledger.childElementCount){
+      if (filtering && v.type !== "topic") continue;
+      ledger.append(h("div",{class:"empty"}, h("b",{text: filtering ? "Nothing matches" : "No problems yet"}),
+        filtering ? "Try a different filter." : "Add the first problem for this pattern.",
+        !filtering ? h("div",{style:"margin-top:10px"},h("button",{class:"btn",onclick:() => newProblem(t.id),text:"+ Add problem"})) : null));
+    }
+    const solved = ps.filter(p => p.status === "solved" || p.status === "mastered").length;
+    body.push(h("section",{class:"section"},
+      v.type !== "topic" ? h("div",{class:"sechead"},
+        h("span",{class:"eyebrow",text:S.areas[t.areaId]?.name || ""}),
+        h("h2",null,h("a",{href:"#",style:"color:inherit;text-decoration:none",onclick:e => { e.preventDefault(); setView({type:"topic",id:t.id}); },text:t.name})),
+        h("span",{class:"meta mono",text:`${solved}/${ps.length} solved`}),
+        h("button",{class:"kids-toggle",onclick:() => newProblem(t.id),text:"+ Add"})) : null,
+      ledger));
+  }
+  if (!topics.length) body.push(h("div",{class:"ledger"},h("div",{class:"empty"},h("b",{text:"No patterns here yet"}),"Use “+ Pattern” in the sidebar to start one.")));
+  if (!body.length) body.push(h("div",{class:"ledger"},h("div",{class:"empty"},h("b",{text:"Nothing matches"}),"Try a different filter.")));
+  main.replaceChildren(...head, toolbar, ...body);
+}
+
+function statusBtn(p){
+  return h("button",{class:"status st-"+p.status,title:"Click to change status",onclick:e => { e.stopPropagation();
+    const order = ["todo","solved","retry","mastered"]; const next = order[(order.indexOf(p.status)+1)%order.length];
+    setStatus(p.id, next, 300); render(); }, text:STATUS_LABEL[p.status] || "To do"});
+}
+function row(p, child, flat, kids){
+  const u = safeUrl(p.url);
+  const sub = [];
+  if (flat && p.parentId && S.problems[p.parentId]) sub.push("↳ similar to " + S.problems[p.parentId].title);
+  else if (p.hint) sub.push(p.hint.split("\n")[0]);
+  const tags = h("div",{class:"tags"});
+  if (child && p.tier) tags.append(h("span",{class:"tag tier",title:TIERS[p.tier],text:"T"+p.tier}));
+  if (p.tough) tags.append(h("span",{class:"tag tough",text:"Tough"}));
+  if (kids?.length){
+    const done = kids.filter(k => k.status === "solved" || k.status === "mastered").length;
+    tags.append(h("button",{class:"kids-toggle",onclick:e => { e.stopPropagation(); S.expanded.has(p.id) ? S.expanded.delete(p.id) : S.expanded.add(p.id); renderMain(); },
+      text:`${S.expanded.has(p.id) ? "▾" : "▸"} ${kids.length} similar · ${done} done`}));
+  }
+  if (p.difficulty) tags.append(h("span",{class:"diff d-"+p.difficulty,text:p.difficulty}));
+  if (u) tags.append(h("a",{class:"ext",href:u,target:"_blank",rel:"noopener",title:"Open on LeetCode","aria-label":"Open on LeetCode",onclick:e => e.stopPropagation(),text:"↗"}));
+  return h("div",{class:"row"+(child?" child":""),tabindex:"0",onclick:() => openDrawer(p.id),onkeydown:e => { if (e.key === "Enter" && e.target === e.currentTarget) openDrawer(p.id); }},
+    statusBtn(p), h("span",{class:"num",text:p.num ? "#"+p.num : ""}),
+    h("div",{class:"t"}, h("b",{text:p.title || "Untitled problem"}), sub.length ? h("small",{text:sub[0]}) : null), tags);
+}
+
+/* Every move into Solved/Mastered from To do/Try again is logged as a solve, for the daily graph.
+   Clicking straight back out within 10 minutes takes that entry off again, so clicking through the statuses doesn't count. */
+const isDone = s => s === "solved" || s === "mastered";
+function setStatus(id, next, delay = 0){
+  const p = S.problems[id]; if (!p || p.status === next) return;
+  const solves = Array.isArray(p.solves) ? [...p.solves] : [];
+  const out = {status:next};
+  if (isDone(next) && !isDone(p.status)){ solves.push(Date.now()); out.solves = solves.slice(-60); }
+  else if (!isDone(next) && isDone(p.status) && solves.length && Date.now() - solves.at(-1) < 10*60e3){ solves.pop(); out.solves = solves; }
+  patch("problems", id, out, delay);
+}
+
+function newProblem(topicId, extra){
+  const id = uid("p");
+  create("problems", id, {title:"", num:"", url:"", solutionUrl:"", difficulty:"", status:"todo", tough:false, topicId, parentId:null, tier:null,
+    hint:"", insight:"", notes:"", code:"", order:Date.now(), createdAt:Date.now(), ...extra});
+  openDrawer(id, true);
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(id, focusTitle){ S.openId = id; S.sugg = null; S.nudge = null; drawerBuiltFor = null; render(); if (focusTitle) setTimeout(() => document.getElementById("pTitle")?.focus(), 30); }
+function closeDrawer(){ if (S.openId) flush("problems/"+S.openId); S.openId = null; render(); }
+addEventListener("keydown", e => { if (e.key === "Escape" && S.openId) closeDrawer(); });
+
+let drawerBuiltFor = null;
+function renderDrawer(){
+  const root = document.getElementById("drawerRoot");
+  const p0 = S.openId && S.problems[S.openId];
+  if (!p0){ root.replaceChildren(); drawerBuiltFor = null; return; }
+  // Rebuild inputs only when a different problem opens, so typing is never interrupted by live updates.
+  if (drawerBuiltFor === S.openId){ refreshDrawerParts(); return; }
+  drawerBuiltFor = S.openId;
+  const id = S.openId, p = {id, ...p0};
+  const set = (k, delay) => e => patch("problems", id, {[k]: e.target.value}, delay);
+
+  const topicSel = h("select",{id:"pTopic","aria-label":"Pattern"});
+  for (const a of areas()){ const g = h("optgroup",{label:a.name}); topicsOf(a.id).forEach(t => g.append(h("option",{value:t.id,text:t.name}))); topicSel.append(g); }
+  topicSel.value = p.topicId;
+  topicSel.onchange = () => { patch("problems", id, {topicId:topicSel.value}, 0); render(); };
+
+  const title = h("input",{class:"ptitle",id:"pTitle",placeholder:"Problem name",value:p.title,"aria-label":"Problem name"});
+  title.addEventListener("input", e => { set("title")(e); renderMainSoon(); });
+  const num = h("input",{id:"pNum",class:"mono",placeholder:"e.g. 1911",value:p.num ?? ""});
+  num.addEventListener("input", set("num"));
+  const url = h("input",{id:"pUrl",placeholder:"https://leetcode.com/problems/…",value:p.url});
+  url.addEventListener("input", e => { set("url")(e); if (!title.value.trim()){ const t = slugTitle(url.value); if (t){ title.value = t; patch("problems", id, {title:t}); renderMainSoon(); } } });
+  const sol = h("input",{id:"pSol",placeholder:"Solution video or write-up link",value:p.solutionUrl});
+  sol.addEventListener("input", set("solutionUrl"));
+  const openBtn = inp => { const a = h("a",{class:"btn",target:"_blank",rel:"noopener",title:"Open link","aria-label":"Open link",style:"text-decoration:none",text:"↗"});
+    const sync = () => { const u = safeUrl(inp.value); u ? a.setAttribute("href", u) : a.removeAttribute("href"); a.style.opacity = u ? "" : ".4"; };
+    inp.addEventListener("input", sync); sync(); return a; };
+
+  const seg = (key, opts, cls) => { const box = h("div",{class:"segctl",id:"seg-"+key});
+    for (const [val,label] of opts) box.append(h("button",{class:cls ? cls(val) : "", "aria-pressed": S.problems[id][key] === val ? "true":"false", "data-v":val,
+      onclick:() => { const cur = S.problems[id][key]; if (key === "status") setStatus(id, val); else patch("problems", id, {[key]: cur === val && key === "difficulty" ? "" : val}, 0); render(); }, text:label}));
+    return box; };
+  const tough = h("button",{class:"toggle",id:"pTough","aria-pressed":p.tough ? "true":"false",onclick:() => { patch("problems", id, {tough:!S.problems[id].tough}, 0); render(); },text:"Found it tough"});
+
+  const ta = (key, label, ph, cls) => { const t = h("textarea",{id:"p-"+key,placeholder:ph,class:cls||null,value:p[key]||""});
+    t.addEventListener("input", set(key));
+    if (cls === "code") t.addEventListener("keydown", e => { if (e.key === "Tab" && !e.shiftKey){ e.preventDefault(); t.setRangeText("    ", t.selectionStart, t.selectionEnd, "end"); patch("problems", id, {code:t.value}); } });
+    return h("div",{class:"field"}, h("label",{for:"p-"+key,text:label}), t); };
+
+  const parentBox = h("div",{id:"parentBox"});
+  const claudeBox = h("div",{class:"claude",id:"claudeBox"});
+  const kidsBox = h("div",{class:"field",id:"kidsBox"});
+  const chatBox = h("div",{class:"chat",id:"chatBox"});
+  const foot = h("div",{class:"foot",id:"dfoot"});
+
+  root.replaceChildren(
+    h("div",{class:"scrim",onclick:closeDrawer}),
+    h("div",{class:"drawer",role:"dialog","aria-modal":"true","aria-label":"Problem details"},
+      h("div",{class:"dhead"}, topicSel, h("button",{class:"close","aria-label":"Close",onclick:closeDrawer,text:"×"})),
+      h("div",{class:"dbody"},
+        parentBox,
+        title,
+        h("div",{class:"grid2"},
+          h("div",{class:"field"},h("span",{class:"flabel",text:"Status"}), seg("status", STATUSES, v => "st-"+v)),
+          h("div",{class:"field"},h("span",{class:"flabel",text:"Difficulty"}), h("div",{style:"display:flex;gap:6px;flex-wrap:wrap"}, seg("difficulty", DIFFS.map(d => [d,d]), d => "d-"+d), tough))),
+        h("div",{class:"grid2"},
+          h("div",{class:"field"},h("label",{for:"pUrl",text:"Problem link"}),h("div",{class:"urlrow"},url,openBtn(url))),
+          h("div",{class:"field"},h("label",{for:"pSol",text:"Solution link"}),h("div",{class:"urlrow"},sol,openBtn(sol)))),
+        h("div",{class:"field",style:"max-width:160px"},h("label",{for:"pNum",text:"LeetCode #"}),num),
+        ta("hint","States to look for / hint","e.g. hold / free. Same as Maximum Alternating Subsequence Sum."),
+        ta("insight","Key insight","The one thing that unlocked it, e.g. initialise buy to −∞."),
+        ta("notes","Notes","Mistakes, edge cases, how to explain it in an interview…"),
+        ta("code","Code","Paste your solution", "code"),
+        chatBox, claudeBox, kidsBox, foot)));
+  refreshDrawerParts();
+  setupChat(id);
+}
+let mainT; function renderMainSoon(){ clearTimeout(mainT); mainT = setTimeout(() => { if (S.tab === "problems") renderMain(); }, 250); }
+
+function refreshDrawerParts(){
+  const id = S.openId, p = {id, ...S.problems[id]};
+  for (const key of ["status","difficulty"]) document.querySelectorAll(`#seg-${key} button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === p[key] ? "true":"false"));
+  document.getElementById("pTough")?.setAttribute("aria-pressed", p.tough ? "true":"false");
+
+  const parentBox = document.getElementById("parentBox");
+  const par = p.parentId && S.problems[p.parentId];
+  if (par){
+    const tierSel = h("select",{id:"pTier",style:"border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:4px 8px;font-size:13px"},
+      h("option",{value:"",text:"No tier"}), ...Object.entries(TIERS).map(([k,l]) => h("option",{value:k,text:l})));
+    tierSel.value = p.tier ? String(p.tier) : "";
+    tierSel.onchange = () => { patch("problems", id, {tier: tierSel.value ? Number(tierSel.value) : null}, 0); render(); };
+    parentBox.replaceChildren(h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},
+      h("button",{class:"parentlink",onclick:() => openDrawer(p.parentId),text:"↰ Similar to " + (par.title || "parent")}), tierSel));
+  } else parentBox.replaceChildren();
+
+  renderClaudeBox(p);
+
+  const kids = kidsOf(id);
+  const kidsBox = document.getElementById("kidsBox");
+  const groups = {};
+  kids.forEach(k => (groups[k.tier || 0] ||= []).push(k));
+  const list = h("div",{class:"kids"});
+  for (const tier of Object.keys(groups).sort()){
+    list.append(h("div",{class:"flabel",style:"margin-top:4px",text: TIERS[tier] || "Other"}));
+    for (const k of groups[tier]) list.append(h("div",{class:"kid",onclick:() => openDrawer(k.id)},
+      h("span",{class:"status st-"+k.status,style:"pointer-events:none",text:STATUS_LABEL[k.status]}),
+      h("span",null,(k.num ? "#"+k.num+" " : "") + (k.title || "Untitled")),
+      h("span",{class:"diff d-"+k.difficulty,text:k.difficulty||""})));
+  }
+  kidsBox.replaceChildren(
+    h("span",{class:"flabel",text:`Similar problems (${kids.length})`}),
+    kids.length ? list : h("div",{style:"color:var(--muted);font-size:13px",text:"None yet. Ask Claude above, or add one by hand."}),
+    h("div",null,h("button",{class:"ghost",onclick:() => newProblem(p.topicId, {parentId:id, tier:1}),text:"+ Add a similar problem by hand"})));
+
+  const foot = document.getElementById("dfoot");
+  const del = h("button",{class:"btn danger",text:"Delete problem"});
+  del.onclick = () => { if (del.dataset.armed){ const pid = p.parentId; kids.forEach(k => patch("problems", k.id, {parentId:null}, 0)); remove("problems", id);
+      if (chat?.id === id){ chat.ctl?.abort(); chat = null; } if (db) chain("chats/"+id, () => db.collection("chats").doc(id).delete()); S.openId = pid && S.problems[pid] ? pid : null; drawerBuiltFor = null; render(); }
+    else { del.dataset.armed = "1"; del.textContent = "Click again to delete"; setTimeout(() => { if (del.isConnected){ delete del.dataset.armed; del.textContent = "Delete problem"; } }, 3500); } };
+  const srs = p.srs;
+  foot.replaceChildren(h("span",{text: p.status === "todo" ? "Flashcards start once you mark it solved." : srs?.reps ? `Reviewed ${srs.reps}× · next review in ${relDays(srs.due)}` : "In the flashcard deck · not reviewed yet"}), del);
+}
+
+/* ---------- Claude ---------- */
+function problemContext(p){
+  const t = S.topics[p.topicId], a = t && S.areas[t.areaId];
+  const parts = [`Problem: ${p.title}${p.num ? " (LeetCode " + p.num + ")" : ""}${p.difficulty ? ", " + p.difficulty : ""}.`,
+    `Pattern in their notebook: ${t?.name || "unknown"}${a ? " (" + a.name + ")" : ""}.`];
+  if (t?.notes) parts.push("Their notes on the pattern: " + t.notes.slice(0,800));
+  if (p.hint) parts.push("Their hint: " + p.hint.slice(0,600));
+  if (p.insight) parts.push("Their key insight: " + p.insight.slice(0,600));
+  if (p.notes) parts.push("Their notes: " + p.notes.slice(0,800));
+  return parts.join("\n");
+}
+function errCopy(e){
+  return ({not_granted:"Claude isn't allowed for this page. You can allow it from the artifact's permissions.", rate_limited:"Too many requests just now. Try again in a minute.",
+    invalid_json:"Claude's answer came back in the wrong shape. Try again.", bad_key:"Your Anthropic API key was rejected. Check it in Settings.",
+    bad_request:"The Claude API rejected the request. Check your API key's access in Settings.", refused:"Claude couldn't help with that one.", session_expired:"Sign in to claude.ai again, then retry."})[e?.code] || "Claude couldn't answer right now. Try again.";
+}
+function renderClaudeBox(p){
+  const box = document.getElementById("claudeBox"); if (!box) return;
+  if (!sample){
+    box.hidden = !LOCAL;
+    if (LOCAL) box.replaceChildren(h("h4",{text:"Sharpen this with Claude"}),
+      h("p",{class:"sub",text:"Add your Anthropic API key in Settings to chat about this problem, find similar problems and get hints."}),
+      h("div",null,h("button",{class:"btn",onclick:() => document.getElementById("settingsBtn").click(),text:"Open Settings"})));
+    return;
+  }
+  box.hidden = false;
+  const focus = h("input",{class:"focus",id:"simFocus",placeholder:"Optional focus, e.g. more Hard ones, 2D grid versions",value:S.sugg?.focus || ""});
+  const busy = S.sugg?.busy || S.nudge?.busy;
+  const findBtn = h("button",{class:"btn primary",disabled:busy || !p.title.trim() ? true : null,onclick:() => findSimilar(p.id, focus.value),text: S.sugg?.busy ? "Finding problems…" : "Find similar problems"});
+  const nudgeBtn = h("button",{class:"btn",disabled:busy || !p.title.trim() ? true : null,onclick:() => nudge(p.id),text: S.nudge?.busy ? "Thinking…" : "Nudge me (no spoilers)"});
+  const parts = [h("h4",{text:"Sharpen this with Claude"}),
+    h("p",{class:"sub",text:"Get a ladder of similar problems in three tiers, or a hint that doesn't give the answer away."}),
+    h("div",{class:"acts"}, focus, findBtn, nudgeBtn)];
+  if (S.nudge?.id === p.id && S.nudge.text){
+    parts.push(h("div",{class:"out",text:S.nudge.text}));
+    if (!S.nudge.busy) parts.push(h("div",null,h("button",{class:"btn",onclick:() => { const t = document.getElementById("p-hint"); const v = (t.value ? t.value + "\n\n" : "") + S.nudge.text; t.value = v; patch("problems", p.id, {hint:v}, 0); toast("Saved to hints"); },text:"Save to my hints"})));
+  }
+  if (S.sugg?.id === p.id && S.sugg.error) parts.push(h("div",{class:"out",text:S.sugg.error}));
+  if (S.nudge?.id === p.id && S.nudge.error) parts.push(h("div",{class:"out",text:S.nudge.error}));
+  if (S.sugg?.id === p.id && S.sugg.items){
+    const wrap = h("div",{class:"sugg"});
+    const byTier = {}; S.sugg.items.forEach((it,i) => (byTier[it.tier] ||= []).push([it,i]));
+    for (const tier of Object.keys(byTier).sort()){
+      wrap.append(h("h5",{text:TIERS[tier] || "Other"}));
+      for (const [it,i] of byTier[tier]){
+        const cb = h("input",{type:"checkbox",id:"sg"+i}); cb.checked = !it.dupe && it.pick !== false; cb.disabled = !!it.dupe;
+        cb.onchange = () => { it.pick = cb.checked; };
+        wrap.append(h("label",{for:"sg"+i,"data-dupe":it.dupe ? "" : null}, cb,
+          h("span",null, h("b",{text:`#${it.num} ${it.title}`}), " ", h("span",{class:"diff d-"+it.difficulty,text:it.difficulty}),
+            h("small",{text: it.dupe ? "Already in your notebook" : it.states}))));
+      }
+    }
+    const add = h("button",{class:"btn primary",onclick:() => addSuggestions(p),text:"Add selected to this problem"});
+    parts.push(wrap, h("div",{class:"acts"}, add, h("button",{class:"btn",onclick:() => { S.sugg = null; refreshDrawerParts(); },text:"Discard"})));
+  }
+  box.replaceChildren(...parts);
+}
+async function findSimilar(id, focusText){
+  const p = {id, ...S.problems[id]};
+  const existing = allProblems().map(x => (x.num ? x.num + " " : "") + x.title).filter(Boolean).slice(0,300).join("; ");
+  S.sugg = {id, busy:true, focus:focusText}; refreshDrawerParts();
+  const prompt = `You are coaching someone preparing for coding interviews at a senior (L5/L6) bar. They found this LeetCode problem tough and want a ladder of similar problems to sharpen the same technique.
+
+${problemContext(p)}
+${focusText ? "\nWhat they want to focus on: " + focusText.slice(0,300) + "\n" : ""}
+Problems already in their notebook (do not suggest these): ${existing}
+
+Suggest 10 to 13 real LeetCode problems that use the same core technique, arranged as a ladder in three tiers:
+tier 1 = "Same skeleton": nearly the same recurrence or state machine.
+tier 2 = "More states / penalties": an extra state, a cost, a cooldown or a twist on the same idea.
+tier 3 = "Hard (L5/L6 bar)": hard problems built on the same idea.
+For each, "states" is one or two short sentences naming the DP states or the key twist to look for, written as a hint, never the full solution.
+Only include problems you are confident exist on LeetCode with exactly that number, title and URL slug.
+
+Reply with only a JSON array. Example item:
+{"num": 122, "title": "Best Time to Buy and Sell Stock II", "slug": "best-time-to-buy-and-sell-stock-ii", "difficulty": "Medium", "tier": 1, "states": "hold / free. Almost exactly the same as 1911."}`;
+  try {
+    const res = await sample.json(prompt, {modelTier:"default", cache:false});
+    if (!Array.isArray(res)) throw {code:"invalid_json"};
+    const have = new Set(allProblems().flatMap(x => [String(x.num||"").trim(), (/problems\/([a-z0-9-]+)/i.exec(x.url||"")||[])[1]]).filter(Boolean));
+    const items = res.filter(r => r && r.title).map(r => {
+      const slug = /^[a-z0-9-]+$/.test(String(r.slug||"")) ? String(r.slug) : "";
+      const num = String(r.num ?? "").replace(/[^0-9]/g,"");
+      return { num, title:String(r.title).slice(0,120), slug, difficulty: DIFFS.includes(r.difficulty) ? r.difficulty : "", tier: [1,2,3].includes(Number(r.tier)) ? Number(r.tier) : 2,
+        states: String(r.states||"").slice(0,400), dupe: (num && have.has(num)) || (slug && have.has(slug)) };
+    });
+    S.sugg = {id, items, focus:focusText};
+  } catch(e){ S.sugg = e?.code === "cancelled" ? null : {id, error:errCopy(e), focus:focusText}; }
+  if (S.openId === id) refreshDrawerParts();
+}
+function addSuggestions(parent){
+  const picks = (S.sugg?.items || []).filter(it => !it.dupe && it.pick !== false);
+  if (!picks.length){ toast("Tick at least one problem to add."); return; }
+  let order = Date.now();
+  for (const it of picks){
+    const id = uid("p");
+    const data = {title:it.title, num:it.num, url: it.slug ? `https://leetcode.com/problems/${it.slug}/` : "", solutionUrl:"", difficulty:it.difficulty, status:"todo", tough:false,
+      topicId:parent.topicId, parentId:parent.id, tier:it.tier, hint:it.states, insight:"", notes:"", code:"", order:order++, createdAt:Date.now(), source:"claude"};
+    S.problems[id] = data;
+    if (db) chain("problems/"+id, () => db.collection("problems").doc(id).set(data));
+  }
+  S.expanded.add(parent.id); S.sugg = null;
+  toast(`Added ${picks.length} problems under ${parent.title}`);
+  render();
+}
+async function nudge(id){
+  const p = {id, ...S.problems[id]};
+  S.nudge = {id, busy:true, text:""}; refreshDrawerParts();
+  const prompt = `Someone preparing for coding interviews is stuck on this LeetCode problem and wants a nudge, not the answer.
+
+${problemContext(p)}
+
+Write three progressive hints, each one line, labelled "Hint 1:", "Hint 2:", "Hint 3:". Hint 1 points at the right way to think about the problem; Hint 2 names the states or invariant to track; Hint 3 points at the transition or the tricky base case. No code and no full recurrence. Plain text, under 110 words.`;
+  try {
+    const {text} = await sample(prompt, {modelTier:"default", cache:false, onText:({text}) => { S.nudge = {id, busy:true, text}; const o = document.querySelector("#claudeBox .out"); if (o) o.textContent = text; else if (S.openId === id) refreshDrawerParts(); }});
+    S.nudge = {id, text};
+  } catch(e){ S.nudge = {id, text:e?.text || "", error: e?.code === "cancelled" ? null : errCopy(e)}; }
+  if (S.openId === id) refreshDrawerParts();
+}
+
+/* ---------- chat per problem ---------- */
+const STARTERS = ["Explain the states and transitions", "Review my code", "What follow-up would an interviewer ask?", "Quiz me on this"];
+let chat = null; // {id, messages, busy, stream, error, ctl, loaded}
+function fmt(text){
+  // Split on ``` fences; odd pieces are code. An unclosed fence (mid-stream) still renders as code.
+  const parts = String(text).split("```"), out = [];
+  parts.forEach((part, i) => {
+    if (i % 2){ out.push(h("pre",{text:part.replace(/^[^\n]*\n/, "").replace(/\n$/, "")})); }
+    else { const t = part.replace(/^\n+/, i ? "" : "$&").replace(/\n+$/, i < parts.length - 1 ? "" : "$&"); if (t) out.push(document.createTextNode(t)); }
+  });
+  return out;
+}
+function chatRules(id){
+  const p = {id, ...S.problems[id]};
+  const kids = kidsOf(id).map(k => (k.num ? k.num + " " : "") + k.title).slice(0,20).join("; ");
+  const par = p.parentId && S.problems[p.parentId];
+  return `You are a sharp, friendly coding-interview coach (senior L5/L6 bar) discussing one LeetCode problem with the person preparing. This is their notebook entry for it:
+
+${problemContext(p)}
+Status in their notebook: ${STATUS_LABEL[p.status] || "To do"}${p.tough ? ", marked as tough" : ""}.
+${par ? "They track it as similar to: " + par.title + "\n" : ""}${kids ? "Similar problems they track under it: " + kids + "\n" : ""}${p.code?.trim() ? "Their current code:\n```\n" + p.code.slice(0,6000) + "\n```\n" : "They haven't saved any code for it yet.\n"}
+How to reply: concise and conversational, plain text, code only inside \`\`\` fences. Don't hand over a complete solution unless they explicitly ask for one; prefer questions, hints and pointing at the exact state, line or edge case that matters. When they share reasoning or code, say plainly whether it is right and why. Their messages follow.`;
+}
+function setupChat(id){
+  const box = document.getElementById("chatBox"); if (!box) return;
+  if (!sample){ box.hidden = true; return; }
+  box.hidden = false;
+  if (chat?.id !== id){ chat = {id, messages:[], busy:false, stream:"", error:null, loaded:false}; loadChat(chat); }
+  const input = h("textarea",{id:"chatInput",rows:"2","aria-label":"Message Claude about this problem",placeholder:"Ask about this problem. Why does buy start at −∞? Is my code O(1) space?"});
+  input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); sendChat(); } });
+  const send = h("button",{class:"btn primary",id:"chatSend",onclick:() => chat?.busy ? chat.ctl?.abort() : sendChat(),text:"Send"});
+  const clear = h("button",{class:"btn",id:"chatClear",text:"Clear chat"});
+  clear.onclick = () => { if (!chat || chat.busy) return;
+    if (clear.dataset.armed){ chat.messages = []; chat.error = null; saveChat(chat); renderChatList(); delete clear.dataset.armed; clear.textContent = "Clear chat"; }
+    else { clear.dataset.armed = "1"; clear.textContent = "Click again to clear"; setTimeout(() => { if (clear.isConnected){ delete clear.dataset.armed; clear.textContent = "Clear chat"; } }, 3500); } };
+  box.replaceChildren(
+    h("div",{class:"chathead"}, h("h4",{text:"Discuss with Claude"}), clear),
+    h("div",{class:"chatlist",id:"chatList","aria-live":"polite"}),
+    h("div",{class:"starters",id:"chatStarters"}, ...STARTERS.map(s => h("button",{class:"chip",onclick:() => { input.value = s; sendChat(); },text:s}))),
+    h("div",{class:"chaterr",id:"chatErr",hidden:true}),
+    h("div",{class:"chatinput"}, input, send),
+    h("div",{class:"chatnote",text:"Claude sees this problem's notes and code every time you send. Chats are saved with the problem. Enter sends, Shift+Enter adds a line."}));
+  renderChatList();
+}
+function renderChatList(){
+  const list = document.getElementById("chatList"); if (!list || !chat || chat.id !== S.openId) return;
+  const bubbles = chat.messages.map((m, i) => {
+    const b = h("div",{class:"msg " + (m.role === "user" ? "user" : "assistant")}, ...fmt(m.content));
+    if (m.role === "assistant") b.append(h("div",{class:"macts"},
+      h("button",{onclick:() => { const t = document.getElementById("p-notes"); if (!t) return; const v = (t.value ? t.value + "\n\n" : "") + m.content; t.value = v; patch("problems", chat.id, {notes:v}, 0); toast("Added to notes"); },text:"Add to notes"}),
+      h("button",{onclick:() => { navigator.clipboard?.writeText(m.content).then(() => toast("Copied"), () => toast("Couldn't copy. Select the text instead.")); },text:"Copy"})));
+    return b;
+  });
+  if (chat.busy) bubbles.push(h("div",{class:"msg assistant" + (chat.stream ? "" : " pending"),id:"chatStream"}, ...(chat.stream ? fmt(chat.stream) : ["Thinking…"])));
+  if (!chat.loaded && !chat.messages.length) bubbles.push(h("div",{class:"msg assistant pending",text:"Loading your earlier chat…"}));
+  list.replaceChildren(...bubbles);
+  list.scrollTop = list.scrollHeight;
+  const starters = document.getElementById("chatStarters"); if (starters) starters.hidden = chat.messages.length > 0 || chat.busy;
+  const send = document.getElementById("chatSend"); if (send) send.textContent = chat.busy ? "Stop" : "Send";
+  const err = document.getElementById("chatErr"); if (err){ err.hidden = !chat.error; err.textContent = chat.error || ""; }
+}
+async function loadChat(c){
+  if (!db){ c.loaded = true; return; }
+  try {
+    const snap = await db.collection("chats").doc(c.id).get();
+    const msgs = snap.exists && Array.isArray(snap.data().messages) ? snap.data().messages.filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content) : [];
+    if (!c.messages.length) c.messages = msgs.map(m => ({...m}));
+  } catch(e){ console.warn(e); }
+  c.loaded = true;
+  if (chat === c) renderChatList();
+}
+function saveChat(c){
+  if (!db) return;
+  const data = {problemId:c.id, messages:c.messages.slice(-60).map(m => ({role:m.role, content:m.content.slice(0,12000), at:m.at || Date.now()})), updatedAt:Date.now()};
+  chain("chats/"+c.id, () => db.collection("chats").doc(c.id).set(data));
+}
+async function sendChat(){
+  const inp = document.getElementById("chatInput");
+  const text = inp?.value.trim(); const c = chat;
+  if (!text || !c || c.busy) return;
+  inp.value = "";
+  flush("problems/"+c.id);
+  c.messages.push({role:"user", content:text.slice(0,8000), at:Date.now()});
+  c.busy = true; c.stream = ""; c.error = null; c.ctl = new AbortController();
+  renderChatList();
+  let turns = c.messages.slice(-30).map(m => ({role:m.role, content:m.content}));
+  const input = [{role:"user", content:chatRules(c.id)}, ...turns];
+  try {
+    const {text:reply, truncated} = await sample(input, {cache:false, signal:c.ctl.signal, onText:({text}) => {
+      c.stream = text; if (chat !== c) return;
+      const el = document.getElementById("chatStream");
+      if (el){ el.classList.remove("pending"); el.replaceChildren(...fmt(text)); const l = document.getElementById("chatList"); if (l) l.scrollTop = l.scrollHeight; } else renderChatList(); }});
+    c.messages.push({role:"assistant", content: reply + (truncated ? "\n\n[Reply was cut short. Ask for the rest.]" : ""), at:Date.now()});
+  } catch(e){
+    if (e?.text) c.messages.push({role:"assistant", content:e.text + "\n\n[Stopped]", at:Date.now()});
+    if (e?.code !== "cancelled") c.error = errCopy(e);
+  }
+  c.busy = false; c.stream = ""; c.ctl = null;
+  saveChat(c);
+  if (chat === c) renderChatList();
+}
+
+/* ---------- review ---------- */
+const DECKS = [["due","Due now"],["retry","Try again"],["tough","Tough"],["topic","Current pattern"],["concepts","Pattern concepts"],["all","Everything solved"]];
+function deckItems(kind){
+  const ps = allProblems().filter(p => p.title);
+  const shuffle = a => { for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  if (kind === "concepts") return Object.entries(S.topics).filter(([,t]) => (t.notes||"").trim()).map(([id]) => ({col:"topics",id}));
+  let list;
+  if (kind === "due") list = ps.filter(isDue).sort((a,b) => (a.srs?.due ?? 0) - (b.srs?.due ?? 0));
+  else if (kind === "retry") list = shuffle(ps.filter(p => p.status === "retry"));
+  else if (kind === "tough") list = shuffle(ps.filter(p => p.tough));
+  else if (kind === "topic") list = shuffle(ps.filter(p => S.view.type === "topic" ? p.topicId === S.view.id : true).filter(p => p.status !== "todo" || p.hint));
+  else list = shuffle(ps.filter(p => p.status !== "todo"));
+  return list.map(p => ({col:"problems",id:p.id}));
+}
+function startDeck(kind){ S.review = {kind, queue:deckItems(kind), i:0, flipped:false, done:0}; render(); }
+function schedule(srs, r){
+  let {interval = 0, ease = 2.5, reps = 0} = srs || {};
+  const now = Date.now(); let due;
+  if (r === 1){ interval = 0; ease = Math.max(1.3, ease - 0.2); reps = 0; due = now + 10*60e3; }
+  else {
+    if (r === 2){ interval = Math.max(1, interval * 1.2); ease = Math.max(1.3, ease - 0.15); }
+    else if (r === 3){ interval = reps === 0 ? 1 : reps === 1 ? 3 : interval * ease; }
+    else { interval = reps === 0 ? 3 : Math.max(4, interval * ease * 1.3); ease = ease + 0.15; }
+    reps += 1; due = now + interval * DAY;
+  }
+  return {interval: Math.round(interval*10)/10, ease: Math.round(ease*100)/100, reps, due};
+}
+function previewInterval(srs, r){ const s = schedule(srs, r); return r === 1 ? "10m" : s.interval < 1.5 ? "1d" : Math.round(s.interval) + "d"; }
+function rate(r){
+  const R = S.review, item = R?.queue[R.i]; if (!item || !R.flipped) return;
+  const doc = S[item.col][item.id]; if (!doc) return;
+  const p = {srs: schedule(doc.srs, r), lastReviewed: Date.now()};
+  patch(item.col, item.id, p, 0);
+  if (item.col === "problems" && r === 1 && doc.status !== "todo") setStatus(item.id, "retry");
+  if (item.col === "problems" && r === 4 && doc.status === "retry") setStatus(item.id, "solved");
+  R.i += 1; R.done += 1; R.flipped = false; render();
+}
+function renderReview(){
+  const root = document.getElementById("reviewView");
+  const R = S.review;
+  const deckBar = h("div",{class:"decks"}, ...DECKS.map(([k,l]) => {
+    const n = deckItems(k).length;
+    return h("button",{class:"chip","aria-pressed":R?.kind === k ? "true":"false",onclick:() => startDeck(k),text:`${l} · ${n}`});
+  }));
+  if (!R){ startDeck("due"); return; }
+  const item = R.queue[R.i];
+  const total = R.queue.length;
+  const kids = [deckBar];
+  if (!item){
+    kids.push(h("div",{class:"ledger"},h("div",{class:"empty",style:"padding:48px 16px"},
+      h("b",{text: total ? `Deck done: ${R.done} card${R.done === 1 ? "" : "s"} reviewed` : "No cards in this deck"}),
+      total ? "Cards you marked Again will be due again in 10 minutes." : R.kind === "due" ? "Nothing is due. Mark problems solved to add them, or pick another deck." : "Pick another deck above.",
+      h("div",{style:"margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"},
+        h("button",{class:"btn",onclick:() => startDeck(R.kind),text:"Restart deck"}),
+        h("button",{class:"btn",onclick:() => { S.tab = "problems"; render(); },text:"Back to problems"})))));
+    root.replaceChildren(h("div",{class:"review"},...kids)); return;
+  }
+  const doc = S[item.col][item.id];
+  if (!doc){ R.queue.splice(R.i,1); renderReview(); return; }
+  let front, back;
+  if (item.col === "topics"){
+    const a = S.areas[doc.areaId];
+    front = h("div",{class:"face front"}, h("div",{class:"eyebrow",text:(a?.name || "") + " · pattern"}), h("h2",{text:doc.name}),
+      h("div",{class:"prompt",text:"Say it out loud: what's the skeleton, what states do you track, and which problems use it?"}));
+    const examples = problemsOf(item.id).filter(p => !p.parentId).map(p => p.title).filter(Boolean).slice(0,8).join(", ");
+    back = h("div",{class:"face back"}, h("div",{class:"eyebrow",text:doc.name}),
+      h("div",{class:"blk"},h("b",{text:"Your notes"}),h("div",{text:doc.notes})),
+      examples ? h("div",{class:"blk"},h("b",{text:"Problems"}),h("div",{text:examples})) : null);
+  } else {
+    const t = S.topics[doc.topicId], par = doc.parentId && S.problems[doc.parentId];
+    const u = safeUrl(doc.url);
+    front = h("div",{class:"face front"},
+      h("div",{class:"eyebrow"}, h("span",{text:t?.name || ""}), doc.difficulty ? h("span",{class:"diff d-"+doc.difficulty,text:doc.difficulty}) : null, doc.tough ? h("span",{class:"tag tough",text:"Tough"}) : null),
+      h("h2",{text:(doc.num ? "#" + doc.num + " " : "") + doc.title}),
+      par ? h("div",{style:"color:var(--muted)",text:"Similar to " + par.title + (doc.tier ? " · " + TIERS[doc.tier] : "")}) : null,
+      u ? h("a",{href:u,target:"_blank",rel:"noopener",onclick:e => e.stopPropagation(),text:"Open on LeetCode ↗",style:"font-size:13px"}) : null,
+      h("div",{class:"prompt",text:"Before flipping: what are the states, the transition, and the base case?"}));
+    const blk = (l, v) => v && v.trim() ? h("div",{class:"blk"},h("b",{text:l}),h("div",{text:v})) : null;
+    const code = doc.code?.trim() ? h("details",null,h("summary",{style:"cursor:pointer;color:var(--muted);font-size:13px",text:"Show my code"}),h("pre",{text:doc.code})) : null;
+    const hasAny = [doc.hint,doc.insight,doc.notes,doc.code].some(x => x && x.trim());
+    back = h("div",{class:"face back"}, h("div",{class:"eyebrow",text:doc.title}),
+      blk("States to look for", doc.hint), blk("Key insight", doc.insight), blk("Notes", doc.notes), code,
+      !hasAny ? h("div",{style:"color:var(--muted)",text:"No notes on this one yet. Add a hint or key insight so the card has an answer side."}) : null,
+      h("div",null,h("button",{class:"btn",onclick:e => { e.stopPropagation(); openDrawer(item.id); },text:"Edit notes"})));
+  }
+  const card = h("div",{class:"card",tabindex:"0","data-flipped":R.flipped ? "" : null,onclick:e => { if (e.target.closest("a,button,summary,details")) return; R.flipped = !R.flipped; card.toggleAttribute("data-flipped", R.flipped); rateWrap.hidden = !R.flipped; hintRow.hidden = R.flipped; }},
+    h("div",{class:"inner"}, front, back));
+  const srs = doc.srs;
+  const rateWrap = h("div",{class:"rate"}, ...[[1,"Again"],[2,"Hard"],[3,"Good"],[4,"Easy"]].map(([r,l]) =>
+    h("button",{class:"r"+r,onclick:() => rate(r),title: r === 1 && item.col === "problems" ? "Also marks the problem Try again" : null}, l, h("small",{text:`${r} · ${previewInterval(srs, r)}`}))));
+  rateWrap.hidden = !R.flipped;
+  const hintRow = h("div",{style:"text-align:center;color:var(--muted);font-size:13px"}, "Click the card or press ", h("span",{class:"kbd",text:"Space"}), " to flip");
+  hintRow.hidden = R.flipped;
+  kids.push(h("div",{class:"revmeta"}, h("span",{class:"mono",text:`Card ${R.i+1} of ${total}`}), h("span",{text: srs?.reps ? `Reviewed ${srs.reps}× · ease ${srs.ease}` : "New card"})),
+    h("div",{class:"progress"},h("i",{style:`width:${R.i/total*100}%`})), card, rateWrap, hintRow);
+  root.replaceChildren(h("div",{class:"review"},...kids));
+}
+addEventListener("keydown", e => {
+  if (S.tab !== "review" || S.openId || e.target.closest("input,textarea,select")) return;
+  const R = S.review; if (!R || !R.queue[R.i]) return;
+  if (e.key === " "){ e.preventDefault(); R.flipped = !R.flipped; renderReview(); }
+  else if (R.flipped && ["1","2","3","4"].includes(e.key)) rate(Number(e.key));
+});
+
+/* ---------- tabs ---------- */
+document.getElementById("tabProblems").onclick = () => { S.tab = "problems"; render(); };
+document.getElementById("tabReview").onclick = () => { S.tab = "review"; S.review = null; render(); };
+document.getElementById("settingsBtn").onclick = () => { S.openId = null; drawerBuiltFor = null; openSettings(); };
+
+/* ---------- standalone mode: local storage + the user's own Anthropic API key ---------- */
+let LOCAL = false;
+const LS_DATA = "prep-notebook:data:v1", LS_KEY = "prep-notebook:anthropic-key";
+const SDK_URL = "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.136.0/+esm";
+const MODEL = "claude-opus-5-5";
+function readKey(){ try { return localStorage.getItem(LS_KEY) || ""; } catch { return ""; } }
+
+function localDb(){
+  let store;
+  try { store = JSON.parse(localStorage.getItem(LS_DATA) || "{}"); localStorage.setItem(LS_DATA, JSON.stringify(store)); } catch { return null; }
+  const listeners = {};
+  const persist = () => { try { localStorage.setItem(LS_DATA, JSON.stringify(store)); } catch { throw {code:"quota_exceeded"}; } };
+  const snapOf = col => { const docs = Object.entries(store[col] || {}).map(([id, v]) => ({id, exists:true, data:() => v, metadata:{fromCache:false, hasPendingWrites:false}}));
+    return {docs, size:docs.length, empty:!docs.length, metadata:{fromCache:false, hasPendingWrites:false}, docChanges:() => []}; };
+  const notify = col => (listeners[col] || []).forEach(fn => fn(snapOf(col)));
+  const docRef = (col, id) => ({
+    id,
+    async get(){ const v = store[col]?.[id]; return {id, exists:!!v, data:() => v, metadata:{fromCache:false, hasPendingWrites:false}}; },
+    async set(data){ (store[col] ||= {})[id] = JSON.parse(JSON.stringify(data)); persist(); notify(col); },
+    async update(data){ const cur = store[col]?.[id]; if (!cur) throw {code:"invalid_argument"}; store[col][id] = {...cur, ...JSON.parse(JSON.stringify(data))}; persist(); notify(col); },
+    async delete(){ if (store[col]) delete store[col][id]; persist(); notify(col); },
+  });
+  const api = {
+    collection(col){ return {
+      doc:id => docRef(col, id),
+      onSnapshot(next){ (listeners[col] ||= []).push(next); setTimeout(() => next(snapOf(col)), 0); return () => { listeners[col] = listeners[col].filter(f => f !== next); }; },
+      async get(){ return snapOf(col); } }; },
+    exportAll: () => JSON.parse(JSON.stringify(store)),
+    importAll(data){ store = {areas:data.areas || {}, topics:data.topics || {}, problems:data.problems || {}, chats:data.chats || {}}; persist(); ["areas","topics","problems","chats"].forEach(notify); },
+  };
+  return api;
+}
+
+// Same call shape as the claude.ai `sample` capability, backed by the Anthropic TypeScript SDK in the browser.
+async function makeApiSample(apiKey){
+  const { default: Anthropic } = await import(SDK_URL);
+  const client = new Anthropic({ apiKey, dangerouslyAllowBrowser:true });
+  const toMessages = input => {
+    const turns = typeof input === "string" ? [{role:"user", content:input}] : input;
+    const out = [];
+    for (const t of turns){ const last = out.at(-1); if (last && last.role === t.role) last.content += "\n\n" + t.content; else out.push({role:t.role, content:t.content}); }
+    return out;
+  };
+  const mapErr = (e, text) => {
+    if (e instanceof Anthropic.APIUserAbortError) return {code:"cancelled", text};
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return {code:"bad_key", text};
+    if (e instanceof Anthropic.RateLimitError) return {code:"rate_limited", text};
+    if (e instanceof Anthropic.BadRequestError) return {code:"bad_request", text, message:e.message};
+    return {code:"upstream_error", text};
+  };
+  async function run(input, opts = {}){
+    let text = "";
+    try {
+      const stream = client.beta.messages.stream({
+        model:MODEL, max_tokens:16000, messages:toMessages(input),
+        betas:["server-side-fallback-2026-07-01"], fallbacks:"default",   // a refused request is retried on a suitable model
+      }, {signal:opts.signal});
+      for await (const ev of stream){
+        if (ev.type === "content_block_delta" && ev.delta.type === "text_delta"){ text += ev.delta.text; opts.onText?.({text, delta:ev.delta.text}); }
+      }
+      const msg = await stream.finalMessage();
+      if (msg.stop_reason === "refusal") throw {code:"refused"};
+      if (!text.trim()) throw {code:"empty_completion"};
+      return {text, truncated: msg.stop_reason === "max_tokens"};
+    } catch(e){ throw e?.code ? e : mapErr(e, text || undefined); }
+  }
+  run.json = async (input, opts) => {
+    const {text} = await run(typeof input === "string" ? input + "\n\nReply with only the JSON value, no other text." : input, opts);
+    const tryParse = s => { try { return JSON.parse(s); } catch { return undefined; } };
+    let v = tryParse(text.trim());
+    if (v === undefined){ const m = /```(?:json)?\s*([\s\S]*?)```/.exec(text); if (m) v = tryParse(m[1]); }
+    if (v === undefined){ const a = text.search(/[\[{]/), b = Math.max(text.lastIndexOf("]"), text.lastIndexOf("}")); if (a >= 0 && b > a) v = tryParse(text.slice(a, b + 1)); }
+    if (v === undefined) throw {code:"invalid_json", text};
+    return v;
+  };
+  return run;
+}
+
+function openSettings(){
+  const root = document.getElementById("settingsRoot");
+  const close = () => { root.replaceChildren(); removeEventListener("keydown", onEsc); render(); };
+  const onEsc = e => { if (e.key === "Escape") close(); };
+  addEventListener("keydown", onEsc);
+  const key = h("input",{id:"apiKey",type:"password",autocomplete:"off",placeholder:"sk-ant-…",value:readKey()});
+  const status = h("div",{class:"chatnote",id:"keyStatus",text: sample ? "Claude features are on." : readKey() ? "A key is saved but Claude couldn't start. Check your connection." : "No key yet. Claude features are off."});
+  const saveKey = h("button",{class:"btn primary",text:"Save key"});
+  saveKey.onclick = async () => {
+    const v = key.value.trim();
+    try { v ? localStorage.setItem(LS_KEY, v) : localStorage.removeItem(LS_KEY); } catch { status.textContent = "This browser won't store the key."; return; }
+    status.textContent = v ? "Starting Claude…" : "Key removed. Claude features are off.";
+    sample = v ? await makeApiSample(v).catch(() => null) : null;
+    if (v) status.textContent = sample ? "Saved. Claude features are on." : "Saved, but the Claude library didn't load. Check your connection and reload.";
+    chat = null; drawerBuiltFor = null;
+  };
+  const exportBtn = h("button",{class:"btn",text:"Download backup (.json)",onclick:() => {
+    Object.keys(pend).forEach(flush);
+    const blob = new Blob([JSON.stringify({app:"prep-notebook", version:1, exportedAt:new Date().toISOString(), ...db.exportAll()}, null, 2)], {type:"application/json"});
+    const a = h("a",{href:URL.createObjectURL(blob),download:`prep-notebook-${dayKey(Date.now())}.json`}); document.body.append(a); a.click(); a.remove(); }});
+  const file = h("input",{type:"file",id:"importFile",accept:"application/json,.json",hidden:true});
+  const importMsg = h("div",{class:"chatnote"});
+  let pendingImport = null;
+  const confirmImport = h("button",{class:"btn danger",hidden:true,text:"Replace my notebook with this backup"});
+  file.onchange = async () => {
+    const f = file.files?.[0]; if (!f) return;
+    try { const data = JSON.parse(await f.text()); if (!data || typeof data !== "object" || !data.problems) throw 0;
+      pendingImport = data; confirmImport.hidden = false;
+      importMsg.textContent = `${Object.keys(data.problems).length} problems in ${f.name}. Importing replaces everything in this browser.`;
+    } catch { importMsg.textContent = "That file isn't a Prep Notebook backup."; }
+  };
+  confirmImport.onclick = () => { if (!pendingImport) return; db.importAll(pendingImport); pendingImport = null; confirmImport.hidden = true; importMsg.textContent = "Imported."; toast("Backup imported"); };
+  const starter = h("button",{class:"btn",text:"Add the starter DP problem list",onclick:async () => {
+    try { const r = await fetch("starter.json"); const data = await r.json(); let n = 0;
+      for (const col of ["areas","topics","problems"]) for (const [id, v] of Object.entries(data[col] || {})) if (!S[col][id]){ await db.collection(col).doc(id).set(v); n++; }
+      toast(n ? `Added ${n} starter items` : "The starter list is already in your notebook");
+    } catch { toast("Couldn't load the starter list."); } }});
+  root.replaceChildren(h("div",{class:"scrim",onclick:close}),
+    h("div",{class:"drawer",role:"dialog","aria-modal":"true","aria-label":"Settings"},
+      h("div",{class:"dhead"}, h("b",{style:"font-family:var(--f-display);font-size:17px",text:"Settings"}), h("button",{class:"close","aria-label":"Close",onclick:close,text:"×"})),
+      h("div",{class:"dbody"},
+        h("div",{class:"field"}, h("label",{for:"apiKey",text:"Anthropic API key"}), h("div",{class:"urlrow"}, key, saveKey), status,
+          h("div",{class:"chatnote",text:`Powers "Find similar problems", "Nudge me" and the chat, using ${MODEL}. The key stays in this browser and is sent only to api.anthropic.com. Usage is billed to your Anthropic API account. Create a key at console.anthropic.com.`})),
+        h("div",{class:"field"}, h("span",{class:"flabel",text:"Your data"}),
+          h("div",{class:"chatnote",text:"Everything is saved in this browser only. Download a backup now and then, and import it to move to another computer or browser."}),
+          h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"}, exportBtn, h("button",{class:"btn",onclick:() => file.click(),text:"Import a backup…"}), file), importMsg, h("div",null,confirmImport)),
+        h("div",{class:"field"}, h("span",{class:"flabel",text:"Starter list"}),
+          h("div",{class:"chatnote",text:"Five dynamic programming patterns with 29 problems, including a 13-problem ladder for Maximum Alternating Subsequence Sum."}), h("div",null,starter)))));
+}
+
+/* ---------- boot ---------- */
+function setSync(t){ document.getElementById("syncState").textContent = t; }
+function banner(msg, tone){ const b = document.getElementById("banner"); b.replaceChildren(msg ? h("div",{class:"banner","data-tone":tone||null,text:msg}) : ""); }
+render();
+(async () => {
+  const c = window.claude;
+  let d = null;
+  if (c?.use){
+    const [dd, s] = await Promise.all([c.use("db").catch(() => null), c.use("sample").catch(() => null)]);
+    d = dd; sample = s;
+    if (!d){ setSync("not saving"); banner("Saved data isn't available in this view. Open the artifact on claude.ai while signed in.", "warn"); render(); return; }
+  } else {
+    // Standalone (e.g. GitHub Pages): data lives in this browser, Claude runs on the user's own API key.
+    LOCAL = true;
+    d = localDb();
+    if (!d){ setSync("not saving"); banner("This browser is blocking local storage, so nothing can be saved. Try a normal (not private) window.", "warn"); render(); return; }
+    document.getElementById("settingsBtn").hidden = false;
+    const key = readKey();
+    if (key) sample = await makeApiSample(key).catch(e => { console.warn(e); return null; });
+  }
+  db = d;
+  const slow = setTimeout(() => { setSync("offline?"); banner("Can't reach your saved notebook yet. What you see may be out of date.", "warn"); }, 10000);
+  const fresh = {};
+  for (const col of ["areas","topics","problems"]){
+    db.collection(col).onSnapshot(snap => {
+      const next = {};
+      for (const doc of snap.docs){ const k = col + "/" + doc.id; next[doc.id] = {...doc.data(), ...(pend[k] || {})}; }
+      S[col] = next; S.loaded[col] = true;
+      if (!snap.metadata.fromCache) fresh[col] = true;
+      if (fresh.areas && fresh.topics && fresh.problems){ clearTimeout(slow); setSync("saved"); banner(""); }
+      if (S.openId && !S.problems[S.openId]){ S.openId = null; }
+      render();
+    }, err => { clearTimeout(slow); setSync("not saving"); banner(err?.code === "revoked" ? "This view no longer has access to the notebook." : "Lost the connection to your saved notebook. Reload to try again.", "warn"); });
+  }
+})();
+})();
+</script>
